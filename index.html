@@ -1,53 +1,53 @@
 <!doctype html>
-<!--  Welcome to sofakombinat.de source (o.o) -->
+<!-- Welcome to sofakombinat.de source (o.o) -->
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <meta name="description" property="og:description" content=">> Wir wieder in Gledeberg, KLP37" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Wir sind wieder in Gledeberg, KLP37" />
     <meta property="og:title" content="Sofa Kombinat Homebase" />
-    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Wir sind wieder in Gledeberg, KLP37" />
+    <meta property="og:type" content="website" />
     <!-- <meta property="og:url" content="https://sofakombinat.de/index.html" /> -->
     <title>Sofa Kombinat</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="favicon.ico" />
     <link rel="stylesheet" type="text/css" href="style.css" />
   </head>
   <body>
     <div class="video-container">
-      <div id="txt"></br>
-        <h2>We will be back 2027!</h2></br></br>
-                  <h1><strong>Sofa Kombinat</strong></h1>
-             <hr />
-        
-      <video id="background-video" autoplay loop muted>
-        <source src="" type="video/mp4" />
-      </video>
+      <video id="background-video" autoplay loop muted playsinline></video>
+
+      <div id="txt">
+        <h2>We will be back 2027!</h2>
+        <h1><strong>Sofa Kombinat</strong></h1>
+        <hr />
+      </div>
+
+      <p class="credit">
+        Video: <a href="https://chaos.social/@S73AMPUNKCA7" target="_blank" rel="noopener">Dampfkadse</a> (CC BY-NC)
+      </p>
     </div>
+
+    <script>
+      const possibleVideos = [
+        "assets/back-lamp_2.mp4",
+        "assets/38s3-borrodisko_miniwarm_3.mp4",
+        "assets/3d_boxes_4.mp4",
+        "assets/particle_sparks_5.mp4",
+        "assets/in_planetary_orbit_7.mp4",
+        "assets/turntable1_8.mp4",
+        "assets/quader_in_motion_9.mp4"
+      ];
+
+      // Math.floor(Math.random() * length) liefert 0 bis length - 1 (alle Videos)
+      const randomVideo = possibleVideos[Math.floor(Math.random() * possibleVideos.length)];
+
+      const myVid = document.getElementById("background-video");
+      myVid.src = randomVideo;
+      myVid.load();
+      myVid.play().catch(() => {
+        // Autoplay vom Browser blockiert: Hintergrund bleibt schwarz
+      });
+    </script>
   </body>
-
-  <!-- Random videos -->
-  <script>
-    const possibleVideos = [
-      "assets/back-lamp_2.mp4",
-      "assets/38s3-borrodisko_miniwarm_3.mp4", // CC BY-NC Dampfkadse https://chaos.social/@S73AMPUNKCA7
-      "assets/3d_boxes_4.mp4",
-      "assets/particle_sparks_5.mp4",
-      "assets/in_planetary_orbit_7.mp4",
-      "assets/turntable1_8.mp4",
-      "assets/quader_in_motion_9.mp4"
-    ];
-
-    //# get a random number
-    //# note: Array length is 2 but Array item1 starts at [0], item2 is at [1]..
-    const randomNum = Math.floor(Math.random() * (possibleVideos.length - 1));
-    const randomVideo = possibleVideos[randomNum];
-
-    //# access the required video tag
-    const myVid = document.getElementById("background-video");
-
-    //# load and play the new "src" file
-    myVid.src = randomVideo;
-    myVid.load();
-    myVid.play();
-  </script>
 </html>
