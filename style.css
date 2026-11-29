@@ -1,10 +1,6 @@
-@font-face {
-    font-family: 'upsb';
-    src: url(assets/ultraproxi_sb.otf) format("opentype");
-    font-display: swap;
-}
-
 :root {
+    /* wird per JavaScript aus Google Fonts gesetzt */
+    --font-main: system-ui, sans-serif;
     /* Abstand oben/unten, skaliert mit der Bildschirmhöhe */
     --gap: clamp(82px, 4vh, 48px);
     --side: 12px;
@@ -19,7 +15,7 @@
 body {
     color: white;
     text-shadow: 0 0 16px black;
-    font-family: 'upsb', system-ui, sans-serif;
+    font-family: var(--font-main, system-ui, sans-serif);
     font-weight: bold;
     /* ca. 1pt (1,33px) kleiner als vorher */
     font-size: clamp(16.67px, 1.6vw + 6.67px, 58.67px);
