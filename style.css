@@ -1,104 +1,131 @@
-* {box-sizing:border-box; padding:0; margin:0;} 
-body {  
-    color: white;
-    text-shadow: 0 0 16px black;
-    font: bold 24px/1.1 'upsb';
-    word-spacing: -.3em;
-    text-align: center;
-    background: black;
-    transition: all 1s ease-in-out;  
-}
-
 @font-face {
     font-family: 'upsb';
     src: url(assets/ultraproxi_sb.otf) format("opentype");
+    font-display: swap;
 }
-a { color: white; text-decoration: unerline; }
-a:hover { color: orange; text-decoration: underline; }
-strong { color: orange;}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    color: white;
+    text-shadow: 0 0 16px black;
+    font-family: 'upsb', system-ui, sans-serif;
+    font-weight: bold;
+    font-size: clamp(18px, 1.6vw + 8px, 60px);
+    line-height: 1.1;
+    word-spacing: -0.2em;
+    text-align: center;
+    background: black;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+a {
+    color: white;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: orange;
+}
+
+strong {
+    color: orange;
+}
+
+/* Video füllt den Hintergrund, ohne Verzerrung und ohne Magic Numbers */
 .video-container {
-    position: relative;
-    height: 100vh; 
-    width: 100vw;
+    position: fixed;
+    inset: 0;
     overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
 }
+
 .video-container video {
     position: absolute;
-    height: auto;
-    width: auto;
-    min-width: 100%;
-    min-height: 100%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%);
-    z-index : -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
 }
+
 #txt {
+    max-height: 100dvh;
+    max-width: min(90vw, 28em);
+    min-width: 12em;
     overflow-y: auto;
-    max-height: 100vh;
-    max-width: 70vh;
-    align-items: center;
+    padding: 1em;
+    border-radius: 15px;
     background-color: rgb(0 0 0 / 50%);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
 }
+
 #txt h1 {
     margin: 0;
     color: #FFF;
-} 
-hr { 
+    font-size: clamp(3rem, 8vw, 7rem);
+}
+
+#txt h2 {
+    margin-bottom: 0.6em;
+}
+
+hr {
     border: 0;
     height: 3px;
-    margin:.6em 0; 
+    margin: 0.6em 0;
     background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(155, 155, 100, 0.65), rgba(0, 0, 0, 0));
-} 
+}
 
-@media (min-width:320px)  { 
-    body { font: 18px/1.1 'upsb'; word-spacing: -.2em; } 
-    #txt { min-width: 14em; box-shadow: 0 10px 20px rgba(0,0,0,.6); padding: 10px; border-radius: 5px; }
-    #txt h1 {font-size: 3rem;} 
-    /* smartphones, portrait iPhone, portrait 480x320 phones (Android) */
-    .video-container video { height: 110%; width: 320%;min-width: 50%; min-height: 50%;}
+.credit {
+    position: absolute;
+    bottom: 0.5em;
+    right: 0.75em;
+    font-size: max(12px, 0.5em);
+    font-weight: normal;
+    text-shadow: 0 0 8px black;
+    z-index: 1;
 }
-@media (min-width:480px)  { 
-    body { font: 20px/1.1 'upsb'; word-spacing: -.3em; } 
-    #txt { min-width: 18em; box-shadow: 0 20px 30px rgba(0,0,0,.6); padding: 12px; border-radius: 10px; }
-    /* smartphones, Android phones, landscape iPhone */ 
+
+/* Bewegungsreduzierung: statt Video statischer schwarzer Hintergrund */
+@media (prefers-reduced-motion: reduce) {
+    .video-container video {
+        display: none;
+    }
 }
-@media (min-width:600px)  { 
-    body { font: bold 28px/1.1 'upsb';word-spacing: 0em; } 
-    #txt { max-width: 24em; min-width: 13em; box-shadow: 0 20px 40px rgba(0,0,0,.7); padding: 16px; border-radius: 15px; }
-    #txt h1 {font-size: 5rem;} 
-    /* portrait tablets, portrait iPad, e-readers (Nook/Kindle), landscape 800x480 phones (Android) */ 
+
+/* Abstufungen für größere Bildschirme */
+@media (min-width: 600px) {
+    #txt {
+        padding: 16px;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+    }
 }
-@media (min-width:801px)  {
-    body { font: bold 32px/1.1 'upsb';word-spacing: -.2em; } 
-    #txt { max-width: 26em; min-width: 17em; box-shadow: 0 20px 60px rgba(0,0,0,.9); padding: 18px; border-radius: 30px; }
-    #txt h1 {font-size: 7rem;} 
-    /* tablet, landscape iPad, lo-res laptops ands desktops */
+
+@media (min-width: 801px) {
+    #txt {
+        padding: 18px;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+    }
 }
-@media (min-width:1025px) { 
-    body { font: bold 20px/1.1 'upsb';word-spacing: 0em; } 
-    #txt { max-width: 28em; min-width: 12em; box-shadow: 0 20px 40px rgba(0,0,0,.7); padding: 20px; border-radius: 15px; }
-    #txt h1 {font-size: 3rem;} 
-    /* big landscape tablets, laptops, and desktops */
+
+@media (min-width: 1281px) {
+    #txt {
+        padding: 30px;
+    }
 }
-@media (min-width:1281px) { 
-    body { font: bold 32px/1.1 'upsb';word-spacing: -.2em; } 
-    #txt { max-width: 28em; min-width: 17em; box-shadow: 0 20px 60px rgba(0,0,0,.9); padding: 30px; border-radius: 30px; }
-    #txt h1 {font-size: 5rem;} 
-    /* hi-res laptops and desktops */ 
-}
-@media (min-width:1921px) { 
-    body { font: bold 60px/1.1 'upsb';word-spacing: -.2em; } 
-    #txt { max-width: 28em; min-width: 17em; box-shadow: 0 20px 60px rgba(0,0,0,.9); padding: 40px; border-radius: 30px; }
-    #txt h1 {font-size: 6rem;} 
-    /* hi-res laptops and desktops */ 
-}
-@media (min-width:2161px) { 
-    body { font: bold 74px/1.1 'upsb';word-spacing: -.2em; } 
-    #txt { max-width: 32em; min-width: 17em; box-shadow: 0 20px 60px rgba(0,0,0,.9); padding: 50px; border-radius: 30px; }
-    #txt h1 {font-size: 8rem;} 
-    /* hi-res laptops and desktops */ 
+
+@media (min-width: 1921px) {
+    #txt {
+        padding: 40px;
+    }
 }
