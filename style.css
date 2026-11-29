@@ -6,7 +6,7 @@
 
 :root {
     /* Abstand oben/unten, skaliert mit der Bildschirmhöhe */
-    --gap: clamp(12px, 4vh, 48px);
+    --gap: clamp(82px, 4vh, 48px);
     --side: 12px;
 }
 
