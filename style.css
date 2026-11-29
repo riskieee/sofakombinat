@@ -4,6 +4,12 @@
     font-display: swap;
 }
 
+:root {
+    /* Abstand oben/unten, skaliert mit der Bildschirmhöhe */
+    --gap: clamp(12px, 4vh, 48px);
+    --side: 12px;
+}
+
 * {
     box-sizing: border-box;
     padding: 0;
@@ -15,7 +21,8 @@ body {
     text-shadow: 0 0 16px black;
     font-family: 'upsb', system-ui, sans-serif;
     font-weight: bold;
-    font-size: clamp(18px, 1.6vw + 8px, 60px);
+    /* ca. 1pt (1,33px) kleiner als vorher */
+    font-size: clamp(16.67px, 1.6vw + 6.67px, 58.67px);
     line-height: 1.1;
     word-spacing: -0.2em;
     text-align: center;
@@ -37,14 +44,19 @@ strong {
     color: orange;
 }
 
-/* Video füllt den Hintergrund, ohne Verzerrung und ohne Magic Numbers */
+/* Video füllt den Hintergrund ohne Verzerrung */
 .video-container {
     position: fixed;
     inset: 0;
     overflow: hidden;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;   /* Kasten oben, mittig */
+    padding:
+        calc(var(--gap) + env(safe-area-inset-top, 0px))
+        calc(var(--side) + env(safe-area-inset-right, 0px))
+        calc(var(--gap) + env(safe-area-inset-bottom, 0px))
+        calc(var(--side) + env(safe-area-inset-left, 0px));
 }
 
 .video-container video {
@@ -57,8 +69,8 @@ strong {
 }
 
 #txt {
-    max-height: 100dvh;
-    max-width: min(90vw, 28em);
+    max-height: 100%;
+    max-width: min(100%, 28em);
     min-width: 12em;
     overflow-y: auto;
     padding: 1em;
@@ -70,10 +82,12 @@ strong {
 #txt h1 {
     margin: 0;
     color: #FFF;
-    font-size: clamp(3rem, 8vw, 7rem);
+    /* ca. 1pt kleiner als vorher */
+    font-size: clamp(46.67px, calc(8vw - 1.33px), 110.67px);
 }
 
 #txt h2 {
+    font-weight: normal;
     margin-bottom: 0.6em;
 }
 
@@ -82,16 +96,6 @@ hr {
     height: 3px;
     margin: 0.6em 0;
     background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(155, 155, 100, 0.65), rgba(0, 0, 0, 0));
-}
-
-.credit {
-    position: absolute;
-    bottom: 0.5em;
-    right: 0.75em;
-    font-size: max(12px, 0.5em);
-    font-weight: normal;
-    text-shadow: 0 0 8px black;
-    z-index: 1;
 }
 
 /* Bewegungsreduzierung: statt Video statischer schwarzer Hintergrund */
@@ -106,7 +110,6 @@ hr {
     #txt {
         padding: 16px;
         border-radius: 15px;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
     }
 }
 
