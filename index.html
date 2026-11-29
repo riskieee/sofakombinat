@@ -11,6 +11,9 @@
     <!-- <meta property="og:url" content="https://sofakombinat.de/index.html" /> -->
     <title>Sofa Kombinat</title>
     <link rel="icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Audiowide&family=Bebas+Neue&family=Bungee&family=Caveat&family=Chakra+Petch&family=DM+Serif+Display&family=Fraunces&family=Monoton&family=Orbitron&family=Permanent+Marker&family=Playfair+Display&family=Press+Start+2P&family=Rubik+Mono+One&family=Silkscreen&family=Space+Grotesk&family=Syne&family=Unbounded&family=VT323&display=swap" rel="stylesheet" />
     <link rel="stylesheet" type="text/css" href="style.css" />
   </head>
   <body>
@@ -27,6 +30,13 @@
     </div>
 
     <script>
+      // Font-Randomizer: wählt bei jedem Seitenaufruf eine Google Font
+      const googleFonts = ["Anton", "Archivo Black", "Audiowide", "Bebas Neue", "Bungee", "Caveat", "Chakra Petch", "DM Serif Display", "Fraunces", "Monoton", "Orbitron", "Permanent Marker", "Playfair Display", "Press Start 2P", "Rubik Mono One", "Silkscreen", "Space Grotesk", "Syne", "Unbounded", "VT323"];
+      const pickedFont = googleFonts[Math.floor(Math.random() * googleFonts.length)];
+      document.documentElement.style.setProperty(
+        "--font-main", `"${pickedFont}", system-ui, sans-serif`
+      );
+
       const possibleVideos = [
         "assets/back-lamp_2.mp4",
         "assets/38s3-borrodisko_miniwarm_3.mp4",
