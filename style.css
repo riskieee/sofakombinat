@@ -89,7 +89,7 @@ strong {
 
 hr {
     border: 0;
-    height: 3px;
+    height: 2px;
     margin: 0.6em 0;
     background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(155, 155, 100, 0.65), rgba(0, 0, 0, 0));
 }
